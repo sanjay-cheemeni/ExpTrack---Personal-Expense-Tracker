@@ -1,5 +1,5 @@
 import 'package:expence_tracker/core/theme/app_theme.dart';
-import 'package:expence_tracker/screens/add_expence_screen.dart';
+import 'package:expence_tracker/screens/expense/add_expence_screen.dart';
 import 'package:expence_tracker/screens/bottom_navigation.dart';
 import 'package:expence_tracker/screens/dashboard/dashboard.dart';
 import 'package:flutter/material.dart';

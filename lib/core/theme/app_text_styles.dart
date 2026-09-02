@@ -39,4 +39,6 @@ static final labelSmall = GoogleFonts.spaceMono(
     color: AppColors.primary,
   );
 
+  static final displayMedium = GoogleFonts.spaceMono();
+
 }

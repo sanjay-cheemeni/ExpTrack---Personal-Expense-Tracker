@@ -18,7 +18,8 @@ abstract class AppTheme {
       bodyLarge: AppTextStyles.bodyLarge,
       bodyMedium: AppTextStyles.bodyMedium,
       labelMedium: AppTextStyles.label,
-      labelSmall: AppTextStyles.labelSmall
+      labelSmall: AppTextStyles.labelSmall,
+      displayMedium: AppTextStyles.displayMedium
     ),
   );
 }

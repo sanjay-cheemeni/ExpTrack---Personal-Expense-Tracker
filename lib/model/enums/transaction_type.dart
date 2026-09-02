@@ -8,3 +8,8 @@ extension TransactionTypeX on TransactionType {
     return value == 'debit' ? TransactionType.debit : TransactionType.credit;
   }
 }
+
+bool isDebitType(TransactionType type) {
+  final n = type.name.toLowerCase();
+  return n.contains('debit') || n.contains('expense');
+}

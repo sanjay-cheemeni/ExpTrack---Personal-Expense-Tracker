@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:expence_tracker/model/accouont.dart';
 import 'package:expence_tracker/model/category.dart';
+import 'package:expence_tracker/model/enums/transaction_type.dart';
 import 'package:expence_tracker/model/expence_log.dart';
 import 'package:expence_tracker/model/label.dart';
 import 'package:expence_tracker/model/user.dart';
@@ -250,19 +251,52 @@ class DatabaseService {
 
   // ---------------- Expense Log ----------------
 
-  Future<bool> addExpenceLog(ExpenseLog expence) async {
-    if (expence.labelIds.length > 5) {
-      throw ArgumentError('A log can have at most 5 labels');
-    }
-    try {
-      final db = await database;
-      final map = expence.toMap()..remove('id');
-      await db.insert(expenceLogTable, map);
-      return true;
-    } on DatabaseException catch (_) {
-      return false;
-    }
+ Future<bool> addExpenceLog(ExpenseLog expence) async {
+  if (expence.labelIds.length > 5) {
+    throw ArgumentError('A log can have at most 5 labels');
   }
+
+  try {
+    final db = await database;
+
+    await db.transaction((txn) async {
+      // Lock in the account's current balance before mutating anything
+      final accountMaps = await txn.query(
+        expenceAccountTable,
+        where: 'id = ?',
+        whereArgs: [expence.accountId],
+      );
+      if (accountMaps.isEmpty) {
+        throw StateError('Account ${expence.accountId} not found');
+      }
+      final currentBalance = (accountMaps.first['balance'] as num).toDouble();
+
+      final debit = isDebitType(expence.transactionType);
+      final newBalance = debit ? currentBalance - expence.amount : currentBalance + expence.amount;
+
+      // Insert the log
+      final logMap = expence.toMap()..remove('id');
+      await txn.insert(expenceLogTable, logMap);
+
+      // Update the account balance, tracking the previous value as last_balance
+      await txn.update(
+        expenceAccountTable,
+        {
+          'balance': newBalance,
+          'last_balance': currentBalance,
+        },
+        where: 'id = ?',
+        whereArgs: [expence.accountId],
+      );
+    });
+
+    return true;
+  } on DatabaseException catch (_) {
+    return false;
+  } on StateError catch (_) {
+    return false;
+  }
+}
 
   Future<bool> updateExpenceLog(ExpenseLog expence) async {
     if (expence.labelIds.length > 5) {
