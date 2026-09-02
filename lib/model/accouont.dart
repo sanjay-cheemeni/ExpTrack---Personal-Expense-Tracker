@@ -24,6 +24,7 @@ class Account {
       'accountType': accountType.dbValue,
       'balance': balance,
       'createdAt': createdAt.toIso8601String(),
+      'last_balance': lastBalance
     };
   }
 

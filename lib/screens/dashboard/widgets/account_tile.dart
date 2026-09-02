@@ -24,7 +24,7 @@ class AccountItem extends StatelessWidget {
 
     final textTheme = Theme.of(context).textTheme;
     return Container(
-      width: screenWidth - 40,
+      width: screenWidth * 0.6,
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(

@@ -20,19 +20,6 @@ class AccountsNotifier extends AsyncNotifier<List<Account>> {
     if (success) await _refresh();
     return success;
   }
-
-  /// Requires account.id to be non-null.
-  Future<bool> editAccount(Account account) async {
-    final success = await DatabaseService.instance.updateAccount(account);
-    if (success) await _refresh();
-    return success;
-  }
-
-  Future<bool> deleteAccount(int id) async {
-    final success = await DatabaseService.instance.deleteAccount(id);
-    if (success) await _refresh();
-    return success;
-  }
 }
 
 final accountsProvider =

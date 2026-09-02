@@ -3,6 +3,7 @@ import 'package:expence_tracker/screens/add_expence_screen.dart';
 import 'package:expence_tracker/screens/analytics/analytics_screen.dart';
 import 'package:expence_tracker/screens/dashboard/dashboard.dart';
 import 'package:expence_tracker/screens/settings/settings_screen.dart';
+import 'package:expence_tracker/screens/transactions/transactions_page.dart';
 import 'package:flutter/material.dart';
 
 class BottomNavigation extends StatefulWidget {
@@ -17,6 +18,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
   static final List<Widget> _screens = [
     DashBoardPage(),
+    TransactionsPage(),
     DbTestScreen(),
     AnalyticsScreen(),
     SettingsPage(),
@@ -27,21 +29,32 @@ class _BottomNavigationState extends State<BottomNavigation> {
       icon: Icon(Icons.dashboard_outlined),
       activeIcon: Icon(Icons.dashboard),
       label: 'Dashboard',
+      backgroundColor: AppColors.bottomNavbarBackgroundColor,
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.list),
+      activeIcon: Icon(Icons.list_alt_rounded),
+      label: 'Transactions',
+      backgroundColor: AppColors.bottomNavbarBackgroundColor,
     ),
     BottomNavigationBarItem(
       icon: Icon(Icons.add_circle_outline),
       activeIcon: Icon(Icons.add_circle),
       label: 'Expense',
+      backgroundColor: AppColors.bottomNavbarBackgroundColor,
     ),
     BottomNavigationBarItem(
       icon: Icon(Icons.analytics),
       activeIcon: Icon(Icons.analytics_rounded),
       label: 'Analytics',
+      backgroundColor: AppColors.bottomNavbarBackgroundColor,
     ),
+
     BottomNavigationBarItem(
       icon: Icon(Icons.settings_outlined),
       activeIcon: Icon(Icons.settings),
       label: 'Settings',
+      backgroundColor: AppColors.bottomNavbarBackgroundColor,
     ),
   ];
 
@@ -66,10 +79,12 @@ class _BottomNavigationState extends State<BottomNavigation> {
   child: SizedBox(
     height: 70,
     child: BottomNavigationBar(
+      selectedFontSize: 12,
+      unselectedFontSize: 8,
       currentIndex: _currentIndex,
       items: _navItems,
       onTap: _onItemTapped,
-      type: BottomNavigationBarType.fixed,
+      type: BottomNavigationBarType.shifting,
       elevation: 8,
       backgroundColor:AppColors.bottomNavbarBackgroundColor,
       selectedItemColor: AppColors.bottomNavbarActiveColor,

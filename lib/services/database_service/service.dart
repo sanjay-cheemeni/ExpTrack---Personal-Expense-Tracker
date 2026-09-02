@@ -50,6 +50,7 @@ class DatabaseService {
     try {
       final db = await DatabaseService.instance.database;
       final map = account.toMap()..remove('id');
+      print('Data $map');
       await db.insert(expenceAccountTable, map);
       return true;
     } on DatabaseException catch (error) {
