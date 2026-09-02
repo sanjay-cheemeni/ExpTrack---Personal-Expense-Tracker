@@ -1,13 +1,14 @@
+import 'dart:convert';
 import 'package:expence_tracker/model/enums/transaction_type.dart';
 
 class ExpenseLog {
   final int? id;
   final int accountId;
+  final int categoryId;      // required, single
+  final int? userId;         // optional, single
+  final List<int> labelIds;  // optional (empty list = none), max 5
   final double amount;
   final TransactionType transactionType;
-  final String? category;
-  final String? label;
-  final String? relatedPerson;
   final String? notes;
   final DateTime? dueDate;
   final bool isSettled;
@@ -16,26 +17,30 @@ class ExpenseLog {
   ExpenseLog({
     this.id,
     required this.accountId,
+    required this.categoryId,
+    this.userId,
+    List<int>? labelIds,
     required this.amount,
     required this.transactionType,
-    this.category,
-    this.label,
-    this.relatedPerson,
     this.notes,
     this.dueDate,
     this.isSettled = false,
     required this.createdAt,
-  });
+  }) : labelIds = labelIds ?? const [],
+       assert(
+         (labelIds ?? const []).length <= 5,
+         'A log can have at most 5 labels',
+       );
 
   Map<String, dynamic> toMap() {
     return {
       'id': id,
       'accountId': accountId,
+      'categoryId': categoryId,
+      'userId': userId,
+      'labelIds': jsonEncode(labelIds),
       'amount': amount,
       'transactionType': transactionType.dbValue,
-      'category': category,
-      'label': label,
-      'relatedPerson': relatedPerson,
       'notes': notes,
       'dueDate': dueDate?.toIso8601String(),
       'isSettled': isSettled ? 1 : 0,
@@ -47,11 +52,13 @@ class ExpenseLog {
     return ExpenseLog(
       id: map['id'] as int?,
       accountId: map['accountId'] as int,
+      categoryId: map['categoryId'] as int,
+      userId: map['userId'] as int?,
+      labelIds: map['labelIds'] != null
+          ? List<int>.from(jsonDecode(map['labelIds'] as String) as List)
+          : const [],
       amount: (map['amount'] as num).toDouble(),
       transactionType: TransactionTypeX.fromDbValue(map['transactionType'] as String),
-      category: map['category'] as String?,
-      label: map['label'] as String?,
-      relatedPerson: map['relatedPerson'] as String?,
       notes: map['notes'] as String?,
       dueDate: map['dueDate'] != null ? DateTime.parse(map['dueDate'] as String) : null,
       isSettled: (map['isSettled'] as int) == 1,
@@ -62,11 +69,11 @@ class ExpenseLog {
   ExpenseLog copyWith({
     int? id,
     int? accountId,
+    int? categoryId,
+    int? userId,
+    List<int>? labelIds,
     double? amount,
     TransactionType? transactionType,
-    String? category,
-    String? label,
-    String? relatedPerson,
     String? notes,
     DateTime? dueDate,
     bool? isSettled,
@@ -75,11 +82,11 @@ class ExpenseLog {
     return ExpenseLog(
       id: id ?? this.id,
       accountId: accountId ?? this.accountId,
+      categoryId: categoryId ?? this.categoryId,
+      userId: userId ?? this.userId,
+      labelIds: labelIds ?? this.labelIds,
       amount: amount ?? this.amount,
       transactionType: transactionType ?? this.transactionType,
-      category: category ?? this.category,
-      label: label ?? this.label,
-      relatedPerson: relatedPerson ?? this.relatedPerson,
       notes: notes ?? this.notes,
       dueDate: dueDate ?? this.dueDate,
       isSettled: isSettled ?? this.isSettled,

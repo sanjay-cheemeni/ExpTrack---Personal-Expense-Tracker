@@ -19,7 +19,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
   static final List<Widget> _screens = [
     DashBoardPage(),
     TransactionsPage(),
-    DbTestScreen(),
+    AddExpenceScreen(),
     AnalyticsScreen(),
     SettingsPage(),
   ];

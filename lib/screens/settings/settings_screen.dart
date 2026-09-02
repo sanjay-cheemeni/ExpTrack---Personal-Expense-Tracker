@@ -1,5 +1,8 @@
 import 'package:expence_tracker/core/theme/app_colors.dart';
 import 'package:expence_tracker/screens/settings/account_settings.dart';
+import 'package:expence_tracker/screens/settings/category_settings.dart';
+import 'package:expence_tracker/screens/settings/label_settings.dart';
+import 'package:expence_tracker/screens/settings/user_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -38,28 +41,37 @@ class SettingsPage extends StatelessWidget {
               textTheme: textTheme,
               icon: Icons.category,
               description: 'Manage catogories',
-              open: () {},
+              open: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>CategorySettings()));
+              },
             ),
             _SettingsSection(
               title: 'User',
               textTheme: textTheme,
               icon: Icons.person,
               description: 'Manage user names, related to transaction',
-              open: () {},
+              open: () {
+                 Navigator.push(context, MaterialPageRoute(builder: (context)=>UserSettings()));
+              },
             ),
             _SettingsSection(
               title: 'labels',
               textTheme: textTheme,
               icon: Icons.label,
               description: 'Manage labels',
-              open: () {},
+              open: () {
+                 Navigator.push(context, MaterialPageRoute(builder: (context)=>LabelSettings()));
+              },
             ),
-            _SettingsSection(
-              title: 'Backup and restore',
-              textTheme: textTheme,
-              icon: Icons.backup,
-              description: 'Save the progress and restore to another phone',
-              open: () {},
+            Opacity(
+              opacity: .5,
+              child: _SettingsSection(
+                title: 'Backup and restore',
+                textTheme: textTheme,
+                icon: Icons.backup,
+                description: 'Save the progress and restore to another phone',
+                open: () {},
+              ),
             ),
           ],
         ),

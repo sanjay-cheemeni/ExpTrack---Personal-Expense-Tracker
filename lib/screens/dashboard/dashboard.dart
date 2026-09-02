@@ -95,69 +95,33 @@ class AccountsBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return SizedBox(
       height: 120,
       child: accountsAsync.when(
         data: (accounts) {
           if (accounts.isEmpty) {
-            return Container(
-             decoration: BoxDecoration(color: AppColors.primaryBackground,borderRadius: BorderRadius.circular(8)),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'No accounts yet',
-                      style: textTheme.labelMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-              
-                    TextButton(
-                      onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (c)=> AccountsSettings()));
-                      },
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Manage Accounts',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const Gap(2),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            size: 10,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            return AddAccountBox(
+              textTheme: textTheme,
+              message: 'No Accounts yet',
             );
           }
           return ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: accounts.length,
+            itemCount: accounts.length > 1
+                ? accounts.length
+                : accounts.length + 1,
             itemBuilder: (context, index) {
+              if (index == accounts.length) {
+                return AddAccountBox(
+                  textTheme: textTheme,
+                  message: 'Add more account',
+                );
+              }
+
               final account = accounts[index];
+
               return AccountItem(
                 name: account.name,
                 balance: account.balance,
@@ -173,6 +137,81 @@ class AccountsBox extends StatelessWidget {
             'Failed to load accounts',
             style: textTheme.labelMedium?.copyWith(color: Colors.red),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class AddAccountBox extends StatelessWidget {
+  const AddAccountBox({
+    super.key,
+    required this.textTheme,
+    required this.message,
+  });
+
+  final TextTheme textTheme;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return Container(
+      width: screenWidth * 0.6,
+      decoration: BoxDecoration(
+        color: AppColors.primaryBackground,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              message,
+              style: textTheme.labelMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (c) => AccountsSettings()),
+                );
+              },
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Manage Accounts',
+                    style: textTheme.labelSmall?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Gap(2),
+                  Icon(
+                    Icons.arrow_forward_ios,
+                    size: 10,
+                    color: AppColors.primary,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
