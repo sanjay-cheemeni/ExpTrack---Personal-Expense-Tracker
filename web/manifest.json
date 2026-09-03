@@ -1,6 +1,6 @@
 {
-    "name": "expence_tracker",
-    "short_name": "expence_tracker",
+    "name": "ExpTrack",
+    "short_name": "ExpTrack",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

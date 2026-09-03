@@ -1,4 +1,4 @@
-import 'package:expence_tracker/model/enums/account_type.dart';
+import 'package:ExpTrack/model/enums/account_type.dart';
 
 class Account {
   final int? id;

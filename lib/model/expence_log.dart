@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:expence_tracker/model/enums/transaction_type.dart';
+import 'package:ExpTrack/model/enums/transaction_type.dart';
 
 class ExpenseLog {
   final int? id;

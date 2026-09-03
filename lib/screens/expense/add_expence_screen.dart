@@ -1,18 +1,19 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/model/accouont.dart';
-import 'package:expence_tracker/model/category.dart';
-import 'package:expence_tracker/model/enums/account_type.dart';
-import 'package:expence_tracker/model/enums/transaction_type.dart';
-import 'package:expence_tracker/model/expence_log.dart';
-import 'package:expence_tracker/model/user.dart';
-import 'package:expence_tracker/provider/accounts_provider.dart';
-import 'package:expence_tracker/provider/categories_provider.dart';
-import 'package:expence_tracker/provider/expense_logs_provider.dart';
-import 'package:expence_tracker/provider/labels_provider.dart';
-import 'package:expence_tracker/provider/users_provider.dart';
-import 'package:expence_tracker/screens/expense/widgets/account_picker_sheet.dart';
-import 'package:expence_tracker/screens/expense/widgets/dropdown.dart';
-import 'package:expence_tracker/services/database_service/service.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/model/accouont.dart';
+import 'package:ExpTrack/model/category.dart';
+import 'package:ExpTrack/model/enums/account_type.dart';
+import 'package:ExpTrack/model/enums/transaction_type.dart';
+import 'package:ExpTrack/model/expence_log.dart';
+import 'package:ExpTrack/model/user.dart';
+import 'package:ExpTrack/provider/accounts_provider.dart';
+import 'package:ExpTrack/provider/categories_provider.dart';
+import 'package:ExpTrack/provider/expense_logs_provider.dart';
+import 'package:ExpTrack/provider/labels_provider.dart';
+import 'package:ExpTrack/provider/users_provider.dart';
+import 'package:ExpTrack/screens/expense/widgets/account_picker_sheet.dart';
+import 'package:ExpTrack/screens/expense/widgets/dropdown.dart';
+import 'package:ExpTrack/screens/snackbar/snackabar.dart';
+import 'package:ExpTrack/services/database_service/service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -93,9 +94,10 @@ class _AddExpenceScreenState extends ConsumerState<AddExpenceScreen> {
         _selectedLabelIds.remove(id);
       } else {
         if (_selectedLabelIds.length >= _maxLabels) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('You can pick up to $_maxLabels labels')),
-          );
+        
+
+          AppSnackbar.show(context, message: 'You can pick up to $_maxLabels labels', type: AppSnackbarType.warning);
+
           return;
         }
         _selectedLabelIds.add(id);
@@ -107,21 +109,19 @@ class _AddExpenceScreenState extends ConsumerState<AddExpenceScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedAccount == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select an account')));
+     
+      AppSnackbar.show(context, message: 'Please select an account', type: AppSnackbarType.warning);
+      
       return;
     }
     if (_selectedCategory == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select a category')));
+      
+       AppSnackbar.show(context, message: 'Please select a category', type: AppSnackbarType.warning);
       return;
     }
     if (_isRelatedToPerson && _selectedUser == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select a person')));
+      
+       AppSnackbar.show(context, message: 'Please select a user', type: AppSnackbarType.warning);
       return;
     }
 
@@ -150,12 +150,13 @@ class _AddExpenceScreenState extends ConsumerState<AddExpenceScreen> {
 
     if (success) {
       // Navigator.pop(context);
+      AppSnackbar.show(context, message: 'Expense saved successfully', type: AppSnackbarType.success);
+
       
       _resetForm();
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Failed to save expense')));
+      
+      AppSnackbar.show(context, message: 'Failed to save expense', type: AppSnackbarType.error);
     }
   }
 
@@ -380,7 +381,7 @@ class _AddExpenceScreenState extends ConsumerState<AddExpenceScreen> {
                 child: FilledButton(
                   onPressed: _isSaving ? null : _handleSavePressed,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.secondary,
+                    backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -395,7 +396,7 @@ class _AddExpenceScreenState extends ConsumerState<AddExpenceScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Save'),
+                      :  Text('Save',style: textTheme.bodyMedium?.copyWith(color: AppColors.textWhite,fontWeight: FontWeight.bold),),
                 ),
               ),
               const Gap(20),
@@ -529,6 +530,7 @@ class _AmountTypeBox extends StatelessWidget {
         children: [
           Expanded(
             child: TextFormField(
+              
               controller: amountController,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
@@ -536,14 +538,15 @@ class _AmountTypeBox extends StatelessWidget {
               style: textTheme.displayMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
-              decoration: InputDecoration(
+              decoration: InputDecoration(errorStyle: textTheme.bodyMedium?.copyWith(color:AppColors.debit),
+               
                 hintText: '0.00',
                 prefixIcon: Padding(
                   padding: const EdgeInsets.only(right: 2),
                   child: Icon(
                     Icons.currency_rupee,
                     size: 20,
-                    color: AppColors.textPrimary,
+                    color: const Color.fromARGB(255, 44, 60, 97),
                   ),
                 ),
                 prefixIconConstraints: const BoxConstraints(

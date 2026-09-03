@@ -1,4 +1,4 @@
-# expence_tracker
+# ExpTrack
 
 A new Flutter project.
 

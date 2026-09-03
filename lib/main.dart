@@ -1,7 +1,7 @@
-import 'package:expence_tracker/core/theme/app_theme.dart';
-import 'package:expence_tracker/screens/expense/add_expence_screen.dart';
-import 'package:expence_tracker/screens/bottom_navigation.dart';
-import 'package:expence_tracker/screens/dashboard/dashboard.dart';
+import 'package:ExpTrack/core/theme/app_theme.dart';
+import 'package:ExpTrack/screens/expense/add_expence_screen.dart';
+import 'package:ExpTrack/screens/bottom_navigation.dart';
+import 'package:ExpTrack/screens/dashboard/dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';

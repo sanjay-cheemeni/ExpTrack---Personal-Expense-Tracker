@@ -1,8 +1,8 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/screens/settings/account_settings.dart';
-import 'package:expence_tracker/screens/settings/category_settings.dart';
-import 'package:expence_tracker/screens/settings/label_settings.dart';
-import 'package:expence_tracker/screens/settings/user_settings.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/screens/settings/account_settings.dart';
+import 'package:ExpTrack/screens/settings/category_settings.dart';
+import 'package:ExpTrack/screens/settings/label_settings.dart';
+import 'package:ExpTrack/screens/settings/user_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 

@@ -1,7 +1,7 @@
-import 'package:expence_tracker/model/expence_log.dart';
+import 'package:ExpTrack/model/expence_log.dart';
 
 // String constants
-const String database_name = 'expence_tracker.db';
+const String database_name = 'ExpTrack.db';
 
 const String expenceAccountTable = 'expence_account';
 const String categoryTable = 'category';

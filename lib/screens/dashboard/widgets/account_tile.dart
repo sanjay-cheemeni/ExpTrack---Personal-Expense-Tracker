@@ -1,5 +1,5 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/model/enums/account_type.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/model/enums/account_type.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';

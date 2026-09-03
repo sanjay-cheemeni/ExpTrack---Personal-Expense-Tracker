@@ -1,10 +1,10 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/model/accouont.dart';
-import 'package:expence_tracker/model/category.dart';
-import 'package:expence_tracker/model/enums/transaction_type.dart';
-import 'package:expence_tracker/model/expence_log.dart';
-import 'package:expence_tracker/model/label.dart';
-import 'package:expence_tracker/model/user.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/model/accouont.dart';
+import 'package:ExpTrack/model/category.dart';
+import 'package:ExpTrack/model/enums/transaction_type.dart';
+import 'package:ExpTrack/model/expence_log.dart';
+import 'package:ExpTrack/model/label.dart';
+import 'package:ExpTrack/model/user.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 

@@ -1,8 +1,8 @@
-import 'package:expence_tracker/model/expence_log.dart';
-import 'package:expence_tracker/provider/categories_provider.dart';
-import 'package:expence_tracker/provider/expense_logs_provider.dart';
-import 'package:expence_tracker/provider/labels_provider.dart';
-import 'package:expence_tracker/provider/users_provider.dart';
+import 'package:ExpTrack/model/expence_log.dart';
+import 'package:ExpTrack/provider/categories_provider.dart';
+import 'package:ExpTrack/provider/expense_logs_provider.dart';
+import 'package:ExpTrack/provider/labels_provider.dart';
+import 'package:ExpTrack/provider/users_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TransactionFilters {

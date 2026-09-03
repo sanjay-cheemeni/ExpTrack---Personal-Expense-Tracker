@@ -1,6 +1,6 @@
-import 'package:expence_tracker/model/expence_log.dart';
-import 'package:expence_tracker/provider/accounts_provider.dart';
-import 'package:expence_tracker/services/database_service/service.dart';
+import 'package:ExpTrack/model/expence_log.dart';
+import 'package:ExpTrack/provider/accounts_provider.dart';
+import 'package:ExpTrack/services/database_service/service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ExpenseLogsNotifier extends AsyncNotifier<List<ExpenseLog>> {

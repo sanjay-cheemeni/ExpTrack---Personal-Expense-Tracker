@@ -1,6 +1,6 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/model/label.dart';
-import 'package:expence_tracker/provider/labels_provider.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/model/label.dart';
+import 'package:ExpTrack/provider/labels_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';

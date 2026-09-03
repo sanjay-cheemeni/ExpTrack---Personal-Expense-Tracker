@@ -1,9 +1,9 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/screens/expense/add_expence_screen.dart';
-import 'package:expence_tracker/screens/analytics/analytics_screen.dart';
-import 'package:expence_tracker/screens/dashboard/dashboard.dart';
-import 'package:expence_tracker/screens/settings/settings_screen.dart';
-import 'package:expence_tracker/screens/transactions/transactions_page.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/screens/expense/add_expence_screen.dart';
+import 'package:ExpTrack/screens/analytics/analytics_screen.dart';
+import 'package:ExpTrack/screens/dashboard/dashboard.dart';
+import 'package:ExpTrack/screens/settings/settings_screen.dart';
+import 'package:ExpTrack/screens/transactions/transactions_page.dart';
 import 'package:flutter/material.dart';
 
 class BottomNavigation extends StatefulWidget {

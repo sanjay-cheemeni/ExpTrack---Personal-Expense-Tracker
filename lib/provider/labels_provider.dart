@@ -1,6 +1,6 @@
-import 'package:expence_tracker/services/database_service/service.dart';
+import 'package:ExpTrack/services/database_service/service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:expence_tracker/model/label.dart';
+import 'package:ExpTrack/model/label.dart';
 
 class LabelsNotifier extends AsyncNotifier<List<Label>> {
   @override

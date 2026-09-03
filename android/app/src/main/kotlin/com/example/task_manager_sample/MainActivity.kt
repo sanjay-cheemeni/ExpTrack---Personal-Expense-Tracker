@@ -1,4 +1,4 @@
-package com.example.expence_tracker
+package com.exptrack.app
 
 import io.flutter.embedding.android.FlutterActivity
 

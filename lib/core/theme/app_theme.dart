@@ -1,4 +1,4 @@
-import 'package:expence_tracker/core/theme/app_text_styles.dart';
+import 'package:ExpTrack/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 

@@ -1,7 +1,7 @@
-import 'package:expence_tracker/core/theme/app_colors.dart';
-import 'package:expence_tracker/model/label.dart';
-import 'package:expence_tracker/screens/settings/widgets/add_label_modal.dart';
-import 'package:expence_tracker/services/database_service/service.dart';
+import 'package:ExpTrack/core/theme/app_colors.dart';
+import 'package:ExpTrack/model/label.dart';
+import 'package:ExpTrack/screens/settings/widgets/add_label_modal.dart';
+import 'package:ExpTrack/services/database_service/service.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -43,7 +43,10 @@ class _LabelSettingsState extends State<LabelSettings> {
         title: Text('Manage Labels', style: textTheme.bodyLarge),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => showAddLabelSheet(context),
+        onPressed: () async {
+          await showAddLabelSheet(context);
+          _refresh();
+        },
         child: const Icon(Icons.add),
       ),
       body: RefreshIndicator(
@@ -70,7 +73,9 @@ class _LabelSettingsState extends State<LabelSettings> {
               child: Wrap(
                 spacing: 10,
                 runSpacing: 10,
-                children: labels.map((label) => LabelChip(title: label.name)).toList(),
+                children: labels
+                    .map((label) => LabelChip(title: label.name))
+                    .toList(),
               ),
             );
           },

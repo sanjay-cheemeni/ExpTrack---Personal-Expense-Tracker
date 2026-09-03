@@ -1,5 +1,5 @@
-import 'package:expence_tracker/model/user.dart';
-import 'package:expence_tracker/services/database_service/service.dart';
+import 'package:ExpTrack/model/user.dart';
+import 'package:ExpTrack/services/database_service/service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class UsersNotifier extends AsyncNotifier<List<User>> {
